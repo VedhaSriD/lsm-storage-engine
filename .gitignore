@@ -56,3 +56,21 @@ dist/
 # Environment Variables
 # =========================
 .env
+
+# =========================
+# Node.js / Frontend
+# =========================
+node_modules/
+frontend/node_modules/
+
+# Frontend Build
+frontend/dist/
+dist/
+
+# Vite
+.vite/
+
+# npm Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
