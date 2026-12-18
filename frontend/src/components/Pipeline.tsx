@@ -1,7 +1,6 @@
 // frontend/src/components/Pipeline.tsx
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { DataFlowParticle, OPERATION_COLORS } from '../types';
 
 interface PipelineProps {

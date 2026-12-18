@@ -1,0 +1,26 @@
+# .dockerignore
+.git
+.gitignore
+.github
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+node_modules
+dist
+build
+*.egg-info
+.coverage
+htmlcov
+storage_data
+.env

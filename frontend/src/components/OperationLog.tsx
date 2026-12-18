@@ -1,7 +1,7 @@
 // frontend/src/components/OperationLog.tsx
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, AlertCircle, Clock, Trash2 } from 'lucide-react';
+import { Check, AlertCircle, Clock } from 'lucide-react';
 import { OperationLogEntry, OPERATION_COLORS } from '../types';
 
 interface OperationLogProps {

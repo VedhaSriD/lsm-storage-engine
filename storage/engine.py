@@ -2,7 +2,7 @@
 import os
 import json
 from typing import Optional, List
-from datetime import datetime
+from datetime import datetime, timezone
 
 from .wal import WriteAheadLog, OperationType
 from .memtable import MemTable
@@ -34,7 +34,7 @@ class LSMStorageEngine:
             'deletes': 0,
             'flushes': 0,
             'compactions': 0,
-            'created_at': datetime.utcnow().isoformat(),
+            'created_at': datetime.now(timezone.utc).isoformat(),
             'last_compaction': None,
         }
         
@@ -60,9 +60,8 @@ class LSMStorageEngine:
         try:
             self.stats_data['gets'] += 1
             
-            value = self.memtable.get(key)
-            if value is not None or self.memtable.contains(key):
-                return value
+            if self.memtable.has_entry(key):
+                return self.memtable.get(key)
             
             for sstable in reversed(self.sstables):
                 if sstable.contains(key):
@@ -131,7 +130,7 @@ class LSMStorageEngine:
             self.compactor.cleanup_old_sstables(old_sstables)
             
             self.stats_data['compactions'] += 1
-            self.stats_data['last_compaction'] = datetime.utcnow().isoformat()
+            self.stats_data['last_compaction'] = datetime.now(timezone.utc).isoformat()
             
             self._save_manifest()
         
@@ -187,7 +186,7 @@ class LSMStorageEngine:
         manifest = {
             'next_table_id': self.next_table_id,
             'sstable_ids': [t.table_id for t in self.sstables],
-            'last_updated': datetime.utcnow().isoformat(),
+            'last_updated': datetime.now(timezone.utc).isoformat(),
         }
         
         with open(self.manifest_path, 'w') as f:

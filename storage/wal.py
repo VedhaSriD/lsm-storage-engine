@@ -1,7 +1,7 @@
 # storage/wal.py
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List, Optional
 from enum import Enum
 
@@ -17,7 +17,7 @@ class WALEntry:
         self.op_type = op_type
         self.key = key
         self.value = value
-        self.timestamp = datetime.utcnow().isoformat()
+        self.timestamp = datetime.now(timezone.utc).isoformat()
     
     def to_dict(self) -> dict:
         return {

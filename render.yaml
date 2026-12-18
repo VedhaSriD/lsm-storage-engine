@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: lsm-storage-engine-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    disk:
+      name: lsm-storage-data
+      mountPath: /var/data/storage_data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data/storage_data
+      - key: MEMTABLE_MAX_SIZE
+        value: "1048576"
+      - key: COMPACTION_TRIGGER
+        value: "4"
+      - key: CORS_ORIGINS
+        sync: false

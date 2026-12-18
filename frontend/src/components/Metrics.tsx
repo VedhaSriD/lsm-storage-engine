@@ -1,9 +1,8 @@
 // frontend/src/components/Metrics.tsx
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, Zap, Clock, Database } from 'lucide-react';
+import { Zap, Clock, Database } from 'lucide-react';
 import { EngineMetrics } from '../types';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface MetricsProps {
   metrics: EngineMetrics | null;
@@ -34,12 +33,6 @@ export const Metrics: React.FC<MetricsProps> = ({ metrics }) => {
   };
 
   const memoryUsagePercent = (metrics.memory_used_bytes / metrics.memory_total_bytes) * 100;
-
-  // Sample data for latency chart
-  const latencyData = [
-    { name: 'PUT', latency: metrics.avg_put_latency_ms },
-    { name: 'GET', latency: metrics.avg_get_latency_ms }
-  ];
 
   return (
     <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-6 h-full">

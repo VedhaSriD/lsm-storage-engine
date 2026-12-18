@@ -1,5 +1,4 @@
 // frontend/src/App.tsx
-import React, { useEffect } from 'react';
 import { Header } from './components/Header';
 import { Pipeline } from './components/Pipeline';
 import { OperationForm } from './components/OperationsForm';
@@ -34,7 +33,7 @@ function App() {
           {/* Left: Form */}
           <div className="lg:col-span-1">
             <OperationForm
-              onSubmit={executeOperation}
+              onSubmit={async (op, key, val) => { await executeOperation(op, key, val); }}
               loading={loading}
               error={error}
             />

@@ -69,6 +69,10 @@ class MemTable:
     def contains(self, key: str) -> bool:
         idx = self._find_key_index(key)
         return idx >= 0 and not self.entries[idx].is_tombstone
+
+    def has_entry(self, key: str) -> bool:
+        """Return True if key exists in MemTable, including tombstones."""
+        return self._find_key_index(key) >= 0
     
     def _find_key_index(self, key: str) -> int:
         dummy = MemTableEntry(key, None)

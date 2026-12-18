@@ -2,7 +2,7 @@
 import json
 import os
 from typing import Optional, List, Tuple
-from datetime import datetime
+from datetime import datetime, timezone
 
 from .bloom_filter import BloomFilter
 from .sparse_index import SparseIndex
@@ -31,7 +31,7 @@ class SSTable:
         if not records:
             return
         
-        self.created_at = datetime.utcnow().isoformat()
+        self.created_at = datetime.now(timezone.utc).isoformat()
         self.key_count = len(records)
         self.has_tombstones = any(is_tomb for _, _, is_tomb in records)
         
