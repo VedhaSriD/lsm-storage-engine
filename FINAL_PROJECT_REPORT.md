@@ -28,8 +28,15 @@ An educational, production-inspired Log-Structured Merge Tree (LSM Tree) storage
 ## E. Testing Results
 - **Automated (`pytest -v`)**: 55 passed, 0 failed.
 - **Frontend Build (`npm run build`)**: Passed (`tsc && vite build`).
-- **Browser E2E (`http://localhost:5173/`)**: Passed with 0 console/network errors.
+- **Local Browser E2E (`http://localhost:5173/`)**: Passed with 0 console/network errors.
+- **Live Production E2E (`https://lsm-storage-engine-one.vercel.app/`)**: Passed with 0 JS/CORS errors (`PUT`, `GET`, `UPDATE`, `FLUSH`, `DELETE` tombstone correctness, and `COMPACT` all verified against `https://lsm-storage-engine-api.onrender.com`).
 
-## F. Remaining Tasks (Deployment & Git Push)
-- **GitHub Sync**: Local `main` (`37b9ad5`) and `origin/main` (`80bdb2e`, `f6cee99`) have diverged; requires `git pull --rebase` (or merge) and `git push` with user's GitHub credentials.
-- **Deployment**: Backend (e.g. Render with persistent disk) and Frontend (e.g. Vercel) deployment require user account authentication/credentials.
+## F. Deployment Links
+- **GitHub Repository**: https://github.com/VedhaSriD/lsm-storage-engine
+- **Frontend (Vercel)**: https://lsm-storage-engine-one.vercel.app/
+- **Backend (Render)**: https://lsm-storage-engine-api.onrender.com
+- **Swagger API Docs**: https://lsm-storage-engine-api.onrender.com/docs
+- **Health Endpoint**: https://lsm-storage-engine-api.onrender.com/health
+
+## G. Remaining Limitations
+- Render backend is deployed on the **Free** plan (ephemeral filesystem; data does not persist across Render instance restarts/spins-down). Upgrading to a paid plan with persistent disk (`/var/data/storage_data` as configured in `render.yaml`) is required for durable cloud persistence.
